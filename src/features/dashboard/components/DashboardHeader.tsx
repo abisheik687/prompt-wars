@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Shield, Sparkles, Languages, Accessibility } from "lucide-react";
+import { Shield, Sparkles, Languages } from "lucide-react";
 
 interface HeaderProps {
   language: "en" | "es" | "fr";

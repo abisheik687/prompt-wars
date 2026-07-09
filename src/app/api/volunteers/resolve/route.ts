@@ -67,9 +67,9 @@ export async function POST(request: Request) {
       incident,
       volunteer: { id: volunteer.id, name: volunteer.name, status: "idle" },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
-      { success: false, error: { code: "SERVER_ERROR", message: error.message || "An unexpected error occurred" } },
+      { success: false, error: { code: "SERVER_ERROR", message: (error as Error).message || "An unexpected error occurred" } },
       { status: 500 }
     );
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MapPin, AlertTriangle, Users, Navigation } from "lucide-react";
+import { Navigation } from "lucide-react";
 import { IncidentDocument, VolunteerDocument } from "@/lib/database/db";
 
 interface MapProps {

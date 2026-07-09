@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, Activity, Flame, ShieldAlert, Cpu, Heart, Rss } from "lucide-react";
+import { ShieldAlert, Cpu, Heart, Rss } from "lucide-react";
 import { IncidentDocument, VolunteerDocument } from "@/lib/database/db";
 import { DigitalTwinMap } from "./DigitalTwinMap";
 import { ExplainableDecision } from "./ExplainableDecision";

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Smartphone, User, Compass, HelpCircle, AlertCircle, CheckSquare } from "lucide-react";
+import { Smartphone, User, Compass, AlertCircle, CheckSquare } from "lucide-react";
 import { VolunteerDocument, IncidentDocument } from "@/lib/database/db";
 
 interface PWASimProps {

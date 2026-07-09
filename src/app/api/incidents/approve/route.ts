@@ -114,9 +114,9 @@ export async function POST(request: Request) {
       incident,
       dispatchedVolunteer: { id: targetVol.id, name: targetVol.name, role: targetVol.role },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
-      { success: false, error: { code: "SERVER_ERROR", message: error.message || "An unexpected error occurred during dispatch" } },
+      { success: false, error: { code: "SERVER_ERROR", message: (error as Error).message || "An unexpected error occurred during dispatch" } },
       { status: 500 }
     );
   }

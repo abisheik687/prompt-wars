@@ -29,16 +29,31 @@ export async function runMultiAgentReasoning(
   history: IncidentDocument[],
   volunteers: VolunteerDocument[]
 ): Promise<AIAnalysisResult> {
-  // Simulator model - fallback if no Vertex API key is present
-  // In a production setup, this would format Vertex AI prompt payloads.
-  
   const matches = history.filter(
     (h) => h.category === telemetry.sensorType && h.status === "resolved"
   );
-  const matchedIds = matches.slice(0, 3).map((m) => m.id);
+
+  if (telemetry.sensorType === "crowd" && telemetry.value <= 100) {
+    return {
+      verificationStatus: "false_alarm",
+      confidenceScore: 0.62,
+      explainableDecision: {
+        evidenceUsed: [`Crowd flow: ${telemetry.value} spectators/minute`],
+        constraintsConsidered: ["Normal baseline thresholds"],
+        tradeOffsAnalyzed: "None required for low-level fluctuations.",
+        decisionRationale: "Crowd flow is within normal parameters. Noise anomaly suspected.",
+        expectedImpact: "No operational response needed.",
+      },
+      critiqueLogs: {
+        safetyPassed: true,
+        completenessScore: 0.9,
+        revisionsRequired: null,
+      },
+      recommendations: [],
+    };
+  }
 
   if (telemetry.sensorType === "crowd" && telemetry.value > 100) {
-    // Determine closest volunteers
     const idleVolunteers = volunteers.filter((v) => v.status === "idle");
     const assignments = idleVolunteers.slice(0, 2).map((v) => ({
       id: `REC-${Math.random().toString(36).substr(2, 9)}`,
@@ -83,9 +98,8 @@ export async function runMultiAgentReasoning(
 
   if (telemetry.sensorType === "medical") {
     const idleMedical = volunteers.find((v) => v.role === "medical" && v.status === "idle");
-    const targetVol = idleMedical || volunteers[1]; // V2 is medical Sarah Connor
+    const targetVol = idleMedical || volunteers[1];
 
-    // Medical emergency triggers immediate bypass auto-dispatch
     return {
       verificationStatus: "verified",
       confidenceScore: 0.99,
@@ -111,7 +125,7 @@ export async function runMultiAgentReasoning(
           id: "REC-MED-DISPATCH",
           actionText: `DISPATCH FIRST RESPONDER: Direct ${targetVol.name} to Sector A Row 12 immediately with medical kit.`,
           targetRole: "medical",
-          approved: true, // AUTO-DISPATCHED
+          approved: true,
         },
       ],
     };
@@ -125,7 +139,9 @@ export async function runMultiAgentReasoning(
       evidenceUsed: [`Telemetry parameter change: ${telemetry.sensorId} value is ${telemetry.value}`],
       constraintsConsidered: ["Available general volunteers"],
       tradeOffsAnalyzed: "Direct dispatch vs manual patrol routing.",
-      decisionRationale: "Value change is above normal baseline parameters. Direct check is advised.",
+      decisionRationale: matches.length > 0 && matches[0].aiAnalysis
+        ? `Matched ${matches.length} past incidents. Historical resolution: ${matches[0].aiAnalysis.explainableDecision.decisionRationale}`
+        : "Value change is above normal baseline parameters. Direct check is advised.",
       expectedImpact: "Verification of status within 15 minutes.",
     },
     critiqueLogs: {

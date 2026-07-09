@@ -21,7 +21,10 @@ function verifySignature(request: Request, body: string): boolean {
     if (!signature) return false;
     const hmac = crypto.createHmac("sha256", WEBHOOK_SECRET);
     const computed = hmac.update(body).digest("hex");
-    return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(computed));
+    const sigBuffer = Buffer.from(signature, "hex");
+    const compBuffer = Buffer.from(computed, "hex");
+    if (sigBuffer.length !== compBuffer.length) return false;
+    return crypto.timingSafeEqual(sigBuffer, compBuffer);
   }
   return true; // Bypass in local development to simplify testing
 }
@@ -117,9 +120,9 @@ export async function POST(request: Request) {
       incidentCreated: incidentDoc !== null,
       incident: incidentDoc,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
-      { success: false, error: { code: "SERVER_ERROR", message: error.message || "An unexpected error occurred" } },
+      { success: false, error: { code: "SERVER_ERROR", message: (error as Error).message || "An unexpected error occurred" } },
       { status: 500 }
     );
   }

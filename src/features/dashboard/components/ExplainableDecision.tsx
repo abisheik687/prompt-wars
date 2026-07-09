@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ShieldCheck, Flame, Scale, BrainCircuit, Activity, HelpCircle } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Flame, Scale, BrainCircuit, Activity } from "lucide-react";
 import { IncidentDocument } from "@/lib/database/db";
 
 interface DecisionProps {
@@ -47,11 +47,14 @@ export const ExplainableDecision: React.FC<DecisionProps> = ({
             EXPLAINABLE AI DECISION MATRIX
           </h3>
         </div>
-        <div className="flex items-center gap-1.5 text-xs font-mono">
-          <span className="text-slate-400">CONFIDENCE:</span>
-          <span className="text-blue-400 font-bold">
-            {analysis ? `${(analysis.confidenceScore * 100).toFixed(0)}%` : "N/A"}
-          </span>
+        <div className="flex flex-col items-end text-[10px] font-mono gap-0.5">
+          <span className="text-slate-500">ID: {commanderId}</span>
+          <div className="flex items-center gap-1">
+            <span className="text-slate-400">CONFIDENCE:</span>
+            <span className="text-blue-400 font-bold">
+              {analysis ? `${(analysis.confidenceScore * 100).toFixed(0)}%` : "N/A"}
+            </span>
+          </div>
         </div>
       </div>
 

@@ -34,19 +34,28 @@ export default function Home() {
 
         // Auto-select first active incident if none selected
         const active = json.data.incidents.filter((i: IncidentDocument) => i.status !== "resolved");
-        if (active.length > 0 && !selectedIncidentId) {
-          setSelectedIncidentId(active[0].id);
+        if (active.length > 0) {
+          setSelectedIncidentId((prev) => prev || active[0].id);
         }
       }
     } catch {
       // Graceful log omission
     }
-  }, [selectedIncidentId]);
+  }, []);
 
   useEffect(() => {
-    fetchOperationalData();
-    const interval = setInterval(fetchOperationalData, 2000);
-    return () => clearInterval(interval);
+    let isMounted = true;
+    const loadData = async () => {
+      if (isMounted) {
+        await fetchOperationalData();
+      }
+    };
+    loadData();
+    const interval = setInterval(loadData, 2000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, [fetchOperationalData]);
 
   const handleTriggerTelemetry = async (type: string, value: number, sector: string, sensorId: string) => {

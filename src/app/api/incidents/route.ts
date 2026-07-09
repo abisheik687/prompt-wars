@@ -19,9 +19,9 @@ export async function GET() {
         metrics: metrics[metrics.length - 1] || null,
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json(
-      { success: false, error: { code: "SERVER_ERROR", message: error.message || "Could not retrieve operational data" } },
+      { success: false, error: { code: "SERVER_ERROR", message: (error as Error).message || "Could not retrieve operational data" } },
       { status: 500 }
     );
   }
