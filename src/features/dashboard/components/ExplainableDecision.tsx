@@ -152,7 +152,7 @@ export const ExplainableDecision: React.FC<DecisionProps> = ({
                       <button
                         onClick={() => handleApproveAction(rec.id)}
                         disabled={loadingId !== null}
-                        className="bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 text-white font-mono text-[10px] font-bold px-3 py-1.5 rounded transition-all select-none"
+                        className="bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 text-white font-mono text-[10px] font-bold px-3 py-1.5 rounded transition-all select-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
                       >
                         {loadingId === rec.id ? "DISPATCHING..." : "APPROVE DISPATCH"}
                       </button>

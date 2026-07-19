@@ -88,7 +88,16 @@ export const DigitalTwinMap: React.FC<MapProps> = ({
               <g
                 key={inc.id}
                 onClick={() => onSelectIncident(inc.id)}
-                className="cursor-pointer group"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onSelectIncident(inc.id);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Incident pin ${inc.id} in ${inc.location.sector}`}
+                className="cursor-pointer group focus-visible:outline-none"
               >
                 {/* Ping glow ring */}
                 <circle cx={x} cy={y} r="16" className="fill-red-500/20 stroke-red-500/40 animate-ping" />
@@ -97,14 +106,16 @@ export const DigitalTwinMap: React.FC<MapProps> = ({
                   cy={y}
                   r="8"
                   className={`transition-colors ${
-                    isSelected ? "fill-blue-500 stroke-white" : "fill-red-500 stroke-red-100"
+                    isSelected
+                      ? "fill-blue-500 stroke-white stroke-3"
+                      : "fill-red-500 stroke-red-100 group-focus-visible:stroke-blue-400 group-focus-visible:stroke-3"
                   } stroke-2`}
                 />
                 <text
                   x={x}
                   y={y - 12}
                   textAnchor="middle"
-                  className="fill-red-400 font-bold font-mono text-[9px] group-hover:fill-slate-100 transition-colors"
+                  className="fill-red-400 font-bold font-mono text-[9px] group-hover:fill-slate-100 group-focus-visible:fill-slate-100 transition-colors"
                 >
                   {inc.id}
                 </text>

@@ -2,12 +2,14 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { ShieldCheck, TrendingUp, Cpu } from "lucide-react";
-import { DashboardHeader } from "@/features/dashboard/components/DashboardHeader";
-import { CommandCenter } from "@/features/dashboard/components/CommandCenter";
-import { ExecutiveDashboard } from "@/features/dashboard/components/ExecutiveDashboard";
-import { AIEvaluationDashboard } from "@/features/dashboard/components/AIEvaluationDashboard";
-import { VolunteerPWASim } from "@/features/dashboard/components/VolunteerPWASim";
-import { IncidentDocument, VolunteerDocument, AIEvaluationMetricsDocument } from "@/lib/database/db";
+import {
+  DashboardHeader,
+  CommandCenter,
+  ExecutiveDashboard,
+  AIEvaluationDashboard,
+  VolunteerPWASim,
+} from "@/features/dashboard/components";
+import { IncidentDocument, VolunteerDocument, AIEvaluationMetricsDocument } from "@/lib/database";
 
 export default function Home() {
   const [language, setLanguage] = useState<"en" | "es" | "fr">("en");

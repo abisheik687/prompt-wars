@@ -81,7 +81,7 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value as "en" | "es" | "fr")}
-            className="bg-transparent text-slate-300 font-medium focus:outline-none border-none cursor-pointer"
+            className="bg-transparent text-slate-300 font-medium focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none border-none cursor-pointer rounded px-1"
             aria-label="Language selection"
           >
             <option value="en">English (EN)</option>
@@ -94,7 +94,7 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-1 bg-slate-950/40 border border-slate-800 p-1 rounded-lg">
           <button
             onClick={toggleContrast}
-            className={`p-1.5 rounded text-xs font-mono font-medium transition-colors ${
+            className={`p-1.5 rounded text-xs font-mono font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ${
               accessibilitySettings.highContrast
                 ? "bg-amber-500/20 border border-amber-500/30 text-amber-300"
                 : "text-slate-400 hover:text-slate-200"
@@ -106,7 +106,7 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={toggleDyslexia}
-            className={`p-1.5 rounded text-xs font-mono font-medium transition-colors ${
+            className={`p-1.5 rounded text-xs font-mono font-medium transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ${
               accessibilitySettings.dyslexiaFont
                 ? "bg-blue-500/20 border border-blue-500/30 text-blue-300"
                 : "text-slate-400 hover:text-slate-200"
@@ -118,7 +118,7 @@ export const DashboardHeader: React.FC<HeaderProps> = ({
           </button>
           <button
             onClick={cycleTextScale}
-            className="p-1.5 rounded text-xs text-slate-400 hover:text-slate-200 font-mono"
+            className="p-1.5 rounded text-xs text-slate-400 hover:text-slate-200 font-mono focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
             title="Cycle text sizes"
             aria-label="Cycle text size"
           >

@@ -65,11 +65,21 @@ export const CommandCenter: React.FC<CommandCenterProps> = ({
                 const isSelected = inc.id === selectedIncidentId;
                 const isMedical = inc.category === "medical";
 
-                return (
+                 return (
                   <div
                     key={inc.id}
                     onClick={() => onSelectIncident(inc.id)}
-                    className={`p-3 border rounded-lg transition-all cursor-pointer flex justify-between items-center ${
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onSelectIncident(inc.id);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-pressed={isSelected}
+                    aria-label={`Incident ${inc.id}, ${inc.severity} severity, category ${inc.category}, reported in ${inc.location.sector}`}
+                    className={`p-3 border rounded-lg transition-all cursor-pointer flex justify-between items-center focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ${
                       isSelected
                         ? "bg-blue-500/10 border-blue-500/40"
                         : "bg-slate-950/40 border-slate-850 hover:border-slate-700"
@@ -110,7 +120,7 @@ export const CommandCenter: React.FC<CommandCenterProps> = ({
             <button
               onClick={() => handleTrigger("crowd", 180, "Sector B", "GATE_B_DENSITY")}
               disabled={triggering !== null}
-              className="bg-slate-950/60 border border-slate-800 hover:border-slate-700 disabled:border-slate-900 text-slate-300 font-mono text-[10px] py-2 px-3 rounded-lg flex items-center gap-2.5 transition-all text-left"
+              className="bg-slate-950/60 border border-slate-800 hover:border-slate-700 disabled:border-slate-900 text-slate-300 font-mono text-[10px] py-2 px-3 rounded-lg flex items-center gap-2.5 transition-all text-left focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
             >
               <Cpu className="w-4 h-4 text-blue-400" />
               {triggering === "GATE_B_DENSITY" ? "SIMULATING FLOW..." : t.triggerCrowd}
@@ -119,7 +129,7 @@ export const CommandCenter: React.FC<CommandCenterProps> = ({
             <button
               onClick={() => handleTrigger("medical", 142, "Sector A", "MED_BAND_SARAH")}
               disabled={triggering !== null}
-              className="bg-slate-950/60 border border-slate-800 hover:border-slate-700 disabled:border-slate-900 text-slate-300 font-mono text-[10px] py-2 px-3 rounded-lg flex items-center gap-2.5 transition-all text-left"
+              className="bg-slate-950/60 border border-slate-800 hover:border-slate-700 disabled:border-slate-900 text-slate-300 font-mono text-[10px] py-2 px-3 rounded-lg flex items-center gap-2.5 transition-all text-left focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
             >
               <Heart className="w-4 h-4 text-red-500 animate-pulse" />
               {triggering === "MED_BAND_SARAH" ? "SIMULATING HEARTFEED..." : t.triggerMedical}

@@ -58,7 +58,7 @@ export const VolunteerPWASim: React.FC<PWASimProps> = ({
           <button
             key={vol.id}
             onClick={() => setSelectedVolId(vol.id)}
-            className={`flex-1 text-[9px] font-mono py-1 rounded transition-colors ${
+            className={`flex-1 text-[9px] font-mono py-1 rounded transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ${
               selectedVolId === vol.id ? "bg-blue-600 text-white font-bold" : "text-slate-400 hover:text-slate-200"
             }`}
           >
@@ -122,7 +122,7 @@ export const VolunteerPWASim: React.FC<PWASimProps> = ({
                 <button
                   onClick={handleResolveTask}
                   disabled={loading}
-                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 text-white font-mono text-[9px] font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1"
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 text-white font-mono text-[9px] font-bold py-2 rounded-lg transition-colors flex items-center justify-center gap-1 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
                 >
                   <CheckSquare className="w-3.5 h-3.5" />
                   {loading ? "SAVING..." : "MARK TASK RESOLVED"}
